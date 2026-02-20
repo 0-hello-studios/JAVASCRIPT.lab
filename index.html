@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS.LAB — Learn JavaScript</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0c0a12;--bg2:#12101c;--bg3:#1a1728;--bg4:#221f33;--bdr:#2a2640;--g:#eab308;--gd:#a16207;--gg:rgba(234,179,8,.15);--y:#facc15;--yd:rgba(250,204,21,.08);--b:#38bdf8;--bd:rgba(56,189,248,.08);--r:#f87171;--p:#a78bfa;--o:#fb923c;--t1:#e8e4f0;--t2:#9e98b0;--t3:#5a5470}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Mono',monospace;background:var(--bg);color:var(--t1);min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:0 0}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:4px}
+header{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr);background:var(--bg2);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:var(--g);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--bg);font-family:'Syne',sans-serif}
+.logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}.logo-text span{color:var(--g)}
+.hdr-r{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--t2)}
+.xp{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600}
+.pbar{width:120px;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}.pbar-f{height:100%;background:var(--g);transition:width .5s;border-radius:2px}
+.app{display:grid;grid-template-columns:250px 1fr;height:calc(100vh - 53px)}
+.sb{background:var(--bg2);border-right:1px solid var(--bdr);overflow-y:auto;padding:8px 0}
+.sb-sec{padding:12px 16px 4px;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3)}
+.sb-i{display:flex;align-items:center;gap:10px;padding:7px 16px;cursor:pointer;font-size:12px;color:var(--t2);transition:all .1s;border-left:2px solid transparent}
+.sb-i:hover{background:var(--bg4);color:var(--t1)}
+.sb-i.act{background:var(--gg);border-left-color:var(--g);color:var(--g)}
+.sb-i.done .si-n{background:var(--g);color:var(--bg)}
+.si-n{width:20px;height:20px;border-radius:5px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
+.main{overflow-y:auto}.lv{max-width:900px;margin:0 auto;padding:32px 40px 60px}
+.l-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:14px;font-size:10px;color:var(--g);margin-bottom:12px}
+.l-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:6px}
+.l-desc{color:var(--t2);font-size:13px;line-height:1.7;margin-bottom:24px}
+.blk{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.blk h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:8px}
+.blk p,.blk li{font-size:12.5px;line-height:1.7;color:var(--t2)}
+.blk code{background:var(--bg);padding:1px 6px;border-radius:3px;font-size:11.5px;color:var(--g);border:1px solid var(--bdr)}
+.cds{background:var(--bg);border:1px solid var(--bdr);border-radius:6px;padding:12px 14px;margin:10px 0;font-size:12px;line-height:1.65;white-space:pre;overflow-x:auto;color:var(--t1)}
+.tip{background:var(--yd);border:1px solid rgba(250,204,21,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.tip strong{color:var(--y)}
+.note{background:var(--bd);border:1px solid rgba(56,189,248,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.note strong{color:var(--b)}
+/* Visual demo */
+.vd{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.vd h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px}
+.vd-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.vd-ctrl label{font-size:11px;color:var(--t2)}
+.vd-ctrl input,.vd-ctrl select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:4px 8px;border-radius:5px;font-family:inherit;font-size:12px;outline:none}
+.vd-ctrl input[type=range]{width:120px;accent-color:var(--g)}
+.vd-ctrl input[type=number]{width:55px}
+.vd-ctrl input[type=text]{width:140px}
+.vd-ctrl button{all:unset;cursor:pointer;padding:3px 10px;border-radius:5px;font-size:11px;font-family:inherit}
+.vd-out{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;font-size:13px;line-height:1.7;min-height:50px;transition:all .2s}
+.hl{background:var(--gg);border:1px solid var(--gd);padding:1px 4px;border-radius:3px;color:var(--g)}
+.dm{color:var(--t3)}.ac{color:var(--y)}
+.mem-boxes{display:flex;flex-wrap:wrap;gap:10px}
+.mem-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:8px;padding:10px 14px;min-width:70px;text-align:center;transition:all .3s}
+.mem-box.on{border-color:var(--g);box-shadow:0 0 12px var(--gg)}
+.mb-l{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.mb-v{font-size:16px;font-weight:600;color:var(--t1)}.mb-t{font-size:9px;color:var(--t3);margin-top:2px}
+.arr-vis{display:flex;gap:2px;flex-wrap:wrap}
+.arr-c{background:var(--bg2);border:1px solid var(--bdr);border-radius:5px;padding:6px 10px;font-size:12px;text-align:center;min-width:32px;transition:all .2s;position:relative}
+.arr-c.sel{border-color:var(--g);background:var(--gg);color:var(--g)}
+.arr-c .idx{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--t3)}
+/* Sandbox */
+.sbx{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sbx-h{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px}
+.sbx-lbl{color:var(--g);font-weight:600;display:flex;align-items:center;gap:6px}
+.sbx-lbl::before{content:'';width:7px;height:7px;background:var(--g);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sbx-run{background:var(--g);color:var(--bg);border:none;padding:4px 12px;border-radius:5px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.sbx-run:hover{filter:brightness(1.1)}
+.sbx-body{display:grid;grid-template-columns:1fr 1fr;min-height:140px}
+.sbx-code{border-right:1px solid var(--bdr)}
+.sbx-code textarea{width:100%;height:100%;min-height:140px;background:0 0;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65;padding:12px 14px;resize:vertical;tab-size:4;white-space:pre}
+.sbx-out{padding:12px 14px;font-size:12px;line-height:1.65;color:var(--t2);overflow:auto;max-height:300px}
+.sbx-out .succ{color:var(--g)}.sbx-out .err{color:var(--r)}.sbx-out .inf{color:var(--b);font-style:italic}
+.nav-row{display:flex;gap:8px;margin-top:28px}
+.nav-btn{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg3);color:var(--t2);font-family:inherit;font-size:12px;cursor:pointer;transition:all .15s}
+.nav-btn:hover{background:var(--bg4);color:var(--t1)}
+.nav-btn.pri{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:600}
+/* Tabs */
+.tabs{display:flex;gap:4px}
+.tab{all:unset;cursor:pointer;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;color:var(--t2);transition:all .15s}
+.tab:hover{background:var(--bg4);color:var(--t1)}
+.tab.act{background:var(--gg);color:var(--g);font-weight:600}
+#robotView{display:none}
+/* Robot Grid */
+.robot-app{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 53px);overflow:hidden}
+.robot-left{display:flex;flex-direction:column;border-right:1px solid var(--bdr)}
+.robot-grid-wrap{flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px;position:relative;overflow:hidden}
+.robot-grid{display:grid;gap:1px;background:var(--bdr);border:2px solid var(--bdr);border-radius:8px;overflow:hidden}
+.robot-cell{width:48px;height:48px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;transition:background .2s}
+.robot-cell.wall{background:#1a1a2e}
+.robot-cell.gem{background:var(--bg2)}
+.robot-cell.goal{background:rgba(34,197,94,.05)}
+.robot-cell.path{background:rgba(56,189,248,.04)}
+.robot-cell.visited{background:rgba(167,139,250,.06)}
+.robot-bot{position:absolute;font-size:28px;transition:all .25s ease;z-index:10;filter:drop-shadow(0 0 8px var(--gg))}
+.robot-info{padding:12px 20px;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.robot-level-info{display:flex;align-items:center;gap:12px}
+.robot-level-badge{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600;font-size:11px}
+.robot-objective{color:var(--t2);font-size:11px;max-width:300px}
+/* Robot editor */
+.robot-right{display:flex;flex-direction:column;background:var(--bg)}
+.robot-toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr)}
+.robot-toolbar-left{display:flex;align-items:center;gap:10px;font-size:12px}
+.robot-toolbar-left .dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.robot-run{background:var(--g);color:var(--bg);border:none;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.robot-run:hover{filter:brightness(1.1)}
+.robot-run:disabled{opacity:.5;cursor:not-allowed}
+.robot-speed{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2)}
+.robot-speed select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:3px 6px;border-radius:4px;font-family:inherit;font-size:11px}
+.robot-editor{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.robot-editor textarea{flex:1;background:transparent;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;padding:16px;resize:none;tab-size:4;white-space:pre}
+.robot-console{border-top:1px solid var(--bdr);background:var(--bg2);min-height:100px;max-height:160px;overflow-y:auto;padding:10px 16px;font-size:12px;line-height:1.6;color:var(--t2)}
+.robot-console .rc-ok{color:var(--g)}.robot-console .rc-err{color:var(--r)}.robot-console .rc-info{color:var(--b)}
+.robot-levels{display:flex;gap:4px;flex-wrap:wrap}
+.robot-lvl-btn{all:unset;cursor:pointer;width:28px;height:28px;border-radius:6px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--t2);transition:all .15s}
+.robot-lvl-btn:hover{background:var(--bg4);color:var(--t1)}
+.robot-lvl-btn.cur{background:var(--gg);border-color:var(--gd);color:var(--g)}
+.robot-lvl-btn.beat{background:var(--g);color:var(--bg)}
+/* API ref panel */
+.robot-api{padding:12px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px;color:var(--t2);max-height:120px;overflow-y:auto}
+.robot-api code{background:var(--bg);padding:1px 5px;border-radius:3px;font-size:10.5px;color:var(--g);border:1px solid var(--bdr)}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sb{display:none}.lv{padding:20px}.sbx-body{grid-template-columns:1fr}.sbx-out{border-top:1px solid var(--bdr)}}
+
+</style></head><body>
+<header>
+<div class="logo"><div class="logo-icon" style="background:var(--g)">JS</div><div class="logo-text">JS<span>.LAB</span></div></div>
+<div class="tabs"><button class="tab act" id="tab-learn" onclick="switchTab('learn')">📖 Learn</button><button class="tab" id="tab-robot" onclick="switchTab('robot')">🤖 Robot</button></div>
+<div class="hdr-r"><div class="pbar"><div class="pbar-f" id="pbar" style="width:0%"></div></div><span id="ptxt">0/30</span><div class="xp" id="xpb">0 XP</div></div>
+</header>
+<div id="learnView" class="app"><nav class="sb" id="sb"></nav><div class="main" id="main"></div></div>
+<div id="robotView" class="robot-app">
+<div class="robot-left">
+<div class="robot-grid-wrap"><div id="robotGrid" class="robot-grid"></div><div id="robotBot" class="robot-bot">🤖</div></div>
+<div class="robot-info">
+<div class="robot-level-info"><div class="robot-level-badge" id="rLevelBadge">Level 1</div><div class="robot-levels" id="rLevelBtns"></div></div>
+<div class="robot-objective" id="rObjective">Move the robot to the green goal.</div>
+</div>
+</div>
+<div class="robot-right">
+<div class="robot-toolbar">
+<div class="robot-toolbar-left"><span class="dot"></span><span>robot.luau</span></div>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="robot-speed"><span>Speed:</span><select id="rSpeed"><option value="300">Normal</option><option value="150">Fast</option><option value="50">Turbo</option><option value="600">Slow</option></select></div>
+<button class="robot-run" id="rRunBtn" onclick="robotRun()">▶ Run</button>
+<button class="robot-run" style="background:var(--bg3);color:var(--t2);border:1px solid var(--bdr)" onclick="robotReset()">↺ Reset</button>
+</div>
+</div>
+<div class="robot-api" id="rApiRef"></div>
+<div class="robot-editor"><textarea id="rCode" spellcheck="false" placeholder="-- Write Luau to control the robot..."></textarea></div>
+<div class="robot-console" id="rConsole"><span class="rc-info">Write Luau and press Run.</span></div>
+</div>
+</div>
+<script>
+const L=[
+{t:"Hello World",c:"Basics",desc:"<code>console.log()</code> prints output. The most important debugging tool.",
+vis:{title:"See it in action",ctrl:'<label>Message: <input type="text" id="v_msg" value="Hello, World!" oninput="uv(0)"></label>',
+fn:()=>{const m=E('v_msg').value;return`<div class="dm">console.log("${H(m)}")</div><div class="hl">${H(m)}</div>`}},
+code:'// Comments with //\nconsole.log("Hello, World!")\nconsole.log("Score:", 100)\nconsole.log("Two " + "strings " + "joined")',
+extra:'<div class="tip"><strong>💡</strong> Open browser DevTools (F12) → Console to see output in real apps.</div>'},
+
+{t:"Variables",c:"Basics",desc:"<code>let</code> for mutable, <code>const</code> for immutable. Never use <code>var</code>.",
+vis:{title:"Memory boxes",ctrl:'<label>name=<input type="text" id="v_n" value="Alex" oninput="uv(1)" style="width:80px"></label> <label>level=<input type="number" id="v_a" value="10" oninput="uv(1)" style="width:50px"></label> <label>score=<input type="number" id="v_s" value="100" oninput="uv(1)" style="width:55px"></label>',
+fn:()=>{const n=E('v_n').value,a=E('v_a').value,s=E('v_s').value;return`<div style="font-size:10px" class="dm">MEMORY:</div><div class="mem-boxes"><div class="mem-box on"><div class="mb-l">name</div><div class="mb-v">"${H(n)}"</div><div class="mb-t">string</div></div><div class="mem-box on"><div class="mb-l">level</div><div class="mb-v">${a}</div><div class="mb-t">number</div></div><div class="mem-box on"><div class="mb-l">score</div><div class="mb-v">${s}</div><div class="mb-t">number</div></div></div>`}},
+code:'let name = "Alex"\nlet level = 10\nconst isAlive = true\n\nconsole.log(name, level, isAlive)\n\nlevel = 11\nconsole.log("New level:", level)\n\n// const can\'t be reassigned:\n// isAlive = false  // Error!'},
+
+{t:"Data Types",c:"Basics",desc:"7 primitives + objects. Use <code>typeof</code> to check.",
+vis:{title:"Type checker",ctrl:'<label>Value: <input type="text" id="v_tv" value="42" oninput="uv(2)" style="width:160px"></label>',
+fn:()=>{const v=E('v_tv').value.trim();let t,c,x;if(v==='true'||v==='false'){t='boolean';c='var(--p)';x='true or false';}else if(v==='null'){t='null';c='var(--t3)';x='Intentional absence of value.';}else if(v==='undefined'){t='undefined';c='var(--t3)';x='Variable declared but not assigned.';}else if(/^-?\d+\.?\d*$/.test(v)){t='number';c='var(--y)';x='Integers and floats are both number.';}else{t='string';c='var(--g)';x='Text in quotes.';}return`<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><span style="font-size:22px;font-weight:700;color:${c}">${H(v)}</span><span style="background:${c}22;border:1px solid ${c}44;padding:2px 10px;border-radius:12px;font-size:11px;color:${c}">${t}</span></div><div style="font-size:12px" class="dm">${x}</div>`}},
+code:'console.log(typeof "hello")    // string\nconsole.log(typeof 42)         // number\nconsole.log(typeof true)       // boolean\nconsole.log(typeof undefined)  // undefined\nconsole.log(typeof null)       // object (famous bug!)\nconsole.log(typeof [1,2])      // object\nconsole.log(typeof {a:1})      // object'},
+
+{t:"Strings",c:"Basics",desc:"Template literals with backticks are the modern way. 0-indexed.",
+vis:{title:"String slicer",ctrl:'<label>Text: <input type="text" id="v_str" value="JavaScript" oninput="uv(3)" style="width:100px"></label> <label>Start: <input type="number" id="v_s1" value="0" oninput="uv(3)" style="width:45px"></label> <label>End: <input type="number" id="v_s2" value="4" oninput="uv(3)" style="width:45px"></label>',
+fn:()=>{const s=E('v_str').value,a=parseInt(E('v_s1').value)||0,b=parseInt(E('v_s2').value)||s.length;const sl=s.slice(a,b);return`<div class="arr-vis" style="margin-bottom:10px">${[...s].map((c,i)=>`<div class="arr-c ${i>=a&&i<b?'sel':''}"><div class="idx">[${i}]</div>${H(c)}</div>`).join('')}</div><div><span class="dm">.slice(${a}, ${b})</span> → <span class="hl">"${H(sl)}"</span></div><div style="margin-top:4px;font-size:11px" class="dm">JS is 0-indexed. slice(start, end) — end is exclusive.</div>`}},
+code:'const name = "Alex"\nconst score = 9001\n\nconsole.log("Name: " + name)\nconsole.log(`${name} scored ${score}!`)\nconsole.log(`Over 9000? ${score > 9000}`)\n\nconsole.log("hello".toUpperCase())\nconsole.log("hello".length)\nconsole.log("JavaScript".slice(0, 4))\nconsole.log("ha".repeat(3))'},
+
+{t:"Numbers & Math",c:"Basics",desc:"All numbers are 64-bit floats. Power uses <code>**</code>.",
+vis:{title:"Calculator",ctrl:'<input type="number" id="v_ma" value="10" oninput="uv(4)" style="width:55px"> <select id="v_mo" onchange="uv(4)"><option>+</option><option>-</option><option>*</option><option>/</option><option>%</option><option>**</option></select> <input type="number" id="v_mb" value="3" oninput="uv(4)" style="width:55px">',
+fn:()=>{const a=parseFloat(E('v_ma').value)||0,b=parseFloat(E('v_mb').value)||0,o=E('v_mo').value;let r,x;switch(o){case'+':r=a+b;x='Addition';break;case'-':r=a-b;x='Subtraction';break;case'*':r=a*b;x='Multiplication';break;case'/':r=b?a/b:'NaN';x='Division (always float)';break;case'%':r=b?a%b:'NaN';x='Modulo';break;case'**':r=Math.pow(a,b);x='Power (**)';break;}return`<div style="font-size:20px;font-weight:700;margin-bottom:4px">${a} ${o} ${b} = <span class="hl">${r}</span></div><div style="font-size:11px" class="dm">${x}</div>`}},
+code:'console.log(10 + 3)\nconsole.log(10 / 3)\nconsole.log(Math.floor(10 / 3))\nconsole.log(10 % 3)\nconsole.log(2 ** 10)\n\nconsole.log(Math.abs(-42))\nconsole.log(Math.floor(3.7))\nconsole.log(Math.ceil(3.2))\nconsole.log(Math.random())\nconsole.log(Math.max(1, 5, 3))'},
+
+{t:"Type Coercion",c:"Basics",desc:"JS converts types automatically. Use <code>===</code> to avoid surprises.",
+code:'// == does type coercion (avoid)\nconsole.log(1 == "1")     // true!\nconsole.log(0 == false)   // true!\nconsole.log("" == false)  // true!\n\n// === strict equality (always use)\nconsole.log(1 === "1")    // false\nconsole.log(0 === false)  // false\n\n// Conversions\nconsole.log(Number("42"))      // 42\nconsole.log(String(42))        // "42"\nconsole.log(parseInt("3.14"))  // 3\nconsole.log(Boolean(0))        // false\nconsole.log(Boolean("hi"))     // true',
+extra:'<div class="tip"><strong>💡 Rule:</strong> ALWAYS use <code>===</code> and <code>!==</code>. Never use <code>==</code> or <code>!=</code>.</div>'},
+
+{t:"If / Else",c:"Control Flow",desc:"Uses braces <code>{}</code>. Ternary operator for inline conditions.",
+vis:{title:"Watch the flow",ctrl:'<label>score=<input type="range" id="v_sc" min="0" max="100" value="85" oninput="E(\'v_sv\').textContent=this.value;uv(6)"> <span id="v_sv">85</span></label>',
+fn:()=>{const s=parseInt(E('v_sc').value);const c=[{e:'score >= 90',m:s>=90,r:'S rank ⭐'},{e:'score >= 80',m:s>=80,r:'A rank'},{e:'score >= 70',m:s>=70,r:'B rank'},{e:'else',m:true,r:'Try again'}];let f=false;return`<div style="display:flex;flex-direction:column;gap:3px">${c.map((x,i)=>{const a=!f&&x.m;if(a)f=true;const p=x.e==='else'?'} else {':(i===0?`if (${x.e}) {`:`} else if (${x.e}) {`);return`<div style="padding:6px 10px;border-radius:5px;font-size:11px;border:1px solid ${a?'var(--gd)':'var(--bdr)'};background:${a?'var(--gg)':'var(--bg2)'}"><span class="dm">${p}</span>${a?`<span style="color:var(--g);font-weight:700"> → ${x.r}</span>`:`<span class="dm"> skipped</span>`}</div>`}).join('')}</div>`}},
+code:'const score = 85\n\nif (score >= 90) {\n    console.log("S rank")\n} else if (score >= 80) {\n    console.log("A rank")\n} else if (score >= 70) {\n    console.log("B rank")\n} else {\n    console.log("Try again")\n}\n\n// Ternary\nconst status = score >= 60 ? "pass" : "fail"\nconsole.log(status)'},
+
+{t:"Loops",c:"Control Flow",desc:"<code>for</code>, <code>while</code>, <code>for...of</code> for arrays.",
+vis:{title:"Loop visualizer",ctrl:'<label>for (let i = 0; i < <input type="number" id="v_rn" value="6" min="1" max="12" oninput="uv(7)" style="width:45px">; i++)</label>',
+fn:()=>{const n=Math.min(12,Math.max(1,parseInt(E('v_rn').value)||6));return`<div class="arr-vis" style="margin-bottom:8px">${Array.from({length:n},(_,i)=>`<div class="arr-c sel"><div class="idx">i=${i}</div>${i}</div>`).join('')}</div><div style="font-size:11px" class="dm">Runs ${n} times. i goes from 0 to ${n-1} (0-indexed).</div>`}},
+code:'for (let i = 0; i < 5; i++) {\n    console.log(`i = ${i}`)\n}\n\nconsole.log("---")\n\n// for...of (arrays)\nconst fruits = ["apple", "banana", "cherry"]\nfor (const fruit of fruits) {\n    console.log(fruit)\n}\n\nconsole.log("---")\n\n// while\nlet n = 1\nwhile (n <= 32) {\n    console.log(n)\n    n *= 2\n}'},
+
+{t:"Break & Continue",c:"Control Flow",desc:"Same as most languages. Works in for, while, do...while.",
+code:'for (let i = 0; i < 100; i++) {\n    if (i > 5) break\n    console.log(i)\n}\n\nconsole.log("---")\n\nfor (let i = 0; i < 10; i++) {\n    if (i % 2 === 0) continue\n    console.log(`${i} is odd`)\n}'},
+
+{t:"Switch",c:"Control Flow",desc:"Multi-way branching. Don't forget <code>break</code>!",
+code:'const day = "Monday"\n\nswitch (day) {\n    case "Monday":\n    case "Tuesday":\n    case "Wednesday":\n    case "Thursday":\n    case "Friday":\n        console.log("Weekday")\n        break\n    case "Saturday":\n    case "Sunday":\n        console.log("Weekend")\n        break\n    default:\n        console.log("Unknown")\n}'},
+
+{t:"Arrays",c:"Data Structures",desc:"Ordered, 0-indexed, dynamic size. The workhorse of JS.",
+vis:{title:"Array visualizer",ctrl:'<button onclick="LO(\'push\')" style="background:var(--gg);border:1px solid var(--gd);color:var(--g)">push</button> <button onclick="LO(\'pop\')" style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:var(--r)">pop</button> <button onclick="LO(\'sort\')" style="background:var(--yd);border:1px solid rgba(250,204,21,.3);color:var(--y)">sort</button> <button onclick="LO(\'rst\')" style="background:var(--bg2);border:1px solid var(--bdr);color:var(--t2)">reset</button>',
+fn:()=>{if(!window._ld)window._ld=["A","B","C","D"];return`<div class="arr-vis">${window._ld.map((v,i)=>`<div class="arr-c sel"><div class="idx">[${i}]</div>${v}</div>`).join('')}</div><div style="margin-top:6px;font-size:11px" class="dm">.length = ${window._ld.length} — 0-indexed!</div>`}},
+code:'const fruits = ["apple", "banana", "cherry"]\n\nconsole.log(fruits[0])\nconsole.log(fruits[fruits.length - 1])\nconsole.log(fruits.length)\n\nfruits.push("date")\nfruits.splice(1, 1)  // remove at index 1\n\nfor (const [i, fruit] of fruits.entries()) {\n    console.log(`${i}: ${fruit}`)\n}'},
+
+{t:"Objects",c:"Data Structures",desc:"Key-value pairs. Dot or bracket notation for access.",
+vis:{title:"Object explorer",ctrl:'<label>key:<input type="text" id="v_dk" value="hp" style="width:50px"></label> <label>val:<input type="text" id="v_dv" value="100" style="width:50px"></label> <button onclick="DO(\'set\')" style="background:var(--gg);border:1px solid var(--gd);color:var(--g)">set</button> <button onclick="DO(\'del\')" style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:var(--r)">del</button> <button onclick="DO(\'rst\')" style="background:var(--bg2);border:1px solid var(--bdr);color:var(--t2)">reset</button>',
+fn:()=>{if(!window._dd)window._dd={name:"Alex",level:10,hp:100};return`<div class="mem-boxes">${Object.entries(window._dd).map(([k,v])=>`<div class="mem-box on"><div class="mb-l">${H(k)}</div><div class="mb-v">${H(String(v))}</div></div>`).join('')}</div>`}},
+code:'const player = {\n    name: "Hero",\n    hp: 100,\n    level: 1\n}\n\nconsole.log(player.name)\nconsole.log(player["hp"])\n\nplayer.xp = 500\ndelete player.hp\n\nfor (const [key, val] of Object.entries(player)) {\n    console.log(`${key}: ${val}`)\n}'},
+
+{t:"Array Methods",c:"Data Structures",desc:"map, filter, reduce, find — the functional toolkit.",
+code:'const nums = [5, 2, 8, 1, 9, 3]\n\n// map: transform each\nconst doubled = nums.map(n => n * 2)\nconsole.log(doubled)\n\n// filter: keep matching\nconst big = nums.filter(n => n > 4)\nconsole.log(big)\n\n// find: first match\nconst found = nums.find(n => n > 7)\nconsole.log(found)\n\n// reduce: accumulate\nconst sum = nums.reduce((a, b) => a + b, 0)\nconsole.log(sum)\n\n// sort (mutates!)\nnums.sort((a, b) => a - b)\nconsole.log(nums)\n\n// includes\nconsole.log(nums.includes(8))'},
+
+{t:"Destructuring",c:"Data Structures",desc:"Extract values from arrays and objects in one line.",
+code:'// Array destructuring\nconst [a, b, ...rest] = [1, 2, 3, 4, 5]\nconsole.log(a, b, rest)\n\n// Object destructuring\nconst {name, hp, level = 1} = {\n    name: "Hero", hp: 100\n}\nconsole.log(name, hp, level)\n\n// Swap\nlet x = 1, y = 2;\n[x, y] = [y, x]\nconsole.log(x, y)\n\n// Rename\nconst {name: heroName} = {name: "Warrior"}\nconsole.log(heroName)'},
+
+{t:"Spread & Rest",c:"Data Structures",desc:"<code>...</code> spreads arrays/objects or collects arguments.",
+code:'// Spread arrays\nconst a = [1, 2, 3]\nconst b = [0, ...a, 4]\nconsole.log(b)\n\n// Spread objects\nconst base = {hp: 100, mp: 50}\nconst player = {...base, name: "Hero"}\nconsole.log(player)\n\n// Rest params\nfunction sum(...nums) {\n    return nums.reduce((a, b) => a + b, 0)\n}\nconsole.log(sum(1, 2, 3, 4, 5))'},
+
+{t:"Functions",c:"Functions",desc:"Arrow functions are the modern default. Regular functions for methods.",
+vis:{title:"Function flow",ctrl:'<label>base=<input type="number" id="v_fd" value="50" oninput="uv(16)" style="width:55px"></label> <label>armor=<input type="number" id="v_fa" value="20" oninput="uv(16)" style="width:55px"></label>',
+fn:()=>{const d=parseInt(E('v_fd').value)||0,a=parseInt(E('v_fa').value)||0,r=Math.max(1,d-a);return`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="mem-box"><div class="mb-l">INPUT</div><div class="mb-v">${d}, ${a}</div></div><span class="dm" style="font-size:16px">→</span><div style="background:var(--bg2);border:1px solid var(--bdr);border-radius:6px;padding:8px 12px;font-size:11px"><span class="dm">Math.max(1, ${d}-${a}) = </span><span class="hl">${r}</span></div><span class="dm" style="font-size:16px">→</span><div class="mem-box on"><div class="mb-l">RETURN</div><div class="mb-v">${r}</div></div></div>`}},
+code:'// Arrow function (modern)\nconst calcDamage = (base, armor) => {\n    return Math.max(1, base - armor)\n}\n\n// Short arrow (implicit return)\nconst double = n => n * 2\n\n// Default params\nconst greet = (name, greeting = "Hello") => {\n    return `${greeting}, ${name}!`\n}\n\nconsole.log(calcDamage(50, 20))\nconsole.log(double(21))\nconsole.log(greet("Hero"))\nconsole.log(greet("Hero", "Hey"))'},
+
+{t:"Closures",c:"Functions",desc:"Functions remember their scope. Create private state.",
+code:'function makeCounter(start = 0) {\n    let count = start\n    return {\n        increment() {\n            return ++count\n        },\n        get() {\n            return count\n        }\n    }\n}\n\nconst c = makeCounter(0)\nconsole.log(c.increment())\nconsole.log(c.increment())\nconsole.log(c.increment())\nconsole.log(c.get())'},
+
+{t:"Callbacks",c:"Functions",desc:"Functions as arguments. Foundation of async JS.",
+code:'const names = ["Hero", "Villain", "NPC"]\nnames.forEach((name, i) => {\n    console.log(`${i}: ${name}`)\n})\n\nconsole.log("---")\n\nfunction filter(arr, test) {\n    const result = []\n    for (const item of arr) {\n        if (test(item)) result.push(item)\n    }\n    return result\n}\n\nconst nums = [1,2,3,4,5,6,7,8]\nconst evens = filter(nums, n => n % 2 === 0)\nconsole.log(evens)'},
+
+{t:"Promises & Async",c:"Functions",desc:"Handle asynchronous operations. <code>async/await</code> is the modern pattern.",
+code:'// Simulating async with Promise\nconst wait = (ms) => new Promise(r => {\n    console.log(`Waiting ${ms}ms...`)\n    r(`Done after ${ms}ms`)\n})\n\n// Promise chain\nwait(100)\n    .then(result => console.log(result))\n\nconsole.log("This runs first!")\n\n// Real pattern:\n// async function fetchData() {\n//     const res = await fetch(url)\n//     const data = await res.json()\n//     return data\n// }',
+extra:'<div class="tip"><strong>💡</strong> <code>async/await</code> makes async code read like sync. Always use try/catch with it.</div>'},
+
+{t:"Classes",c:"OOP",desc:"Syntactic sugar over prototypes. The standard OOP pattern.",
+vis:{title:"Object inspector",ctrl:'<label>name:<input type="text" id="v_pn" value="Hero" oninput="uv(21)" style="width:70px"></label> <label>hp:<input type="number" id="v_ph" value="100" oninput="uv(21)" style="width:55px"></label> <button onclick="E(\'v_ph\').value=Math.max(0,parseInt(E(\'v_ph\').value)-25);uv(21)" style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:var(--r)">.takeDamage(25)</button>',
+fn:()=>{const n=E('v_pn').value,hp=parseInt(E('v_ph').value)||0,alive=hp>0;return`<div style="border:1px solid ${alive?'var(--gd)':'var(--r)'};border-radius:8px;padding:12px;background:${alive?'var(--gg)':'rgba(248,113,113,.08)'}"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px" class="dm">Player Instance</div><div class="mem-boxes"><div class="mem-box"><div class="mb-l">this.name</div><div class="mb-v">"${H(n)}"</div></div><div class="mem-box"><div class="mb-l">this.hp</div><div class="mb-v" style="color:${hp>50?'var(--g)':hp>20?'var(--y)':'var(--r)'}">${hp}</div></div><div class="mem-box"><div class="mb-l">alive</div><div class="mb-v" style="color:${alive?'var(--g)':'var(--r)'}">${alive}</div></div></div></div>`}},
+code:'class Player {\n    constructor(name, hp = 100) {\n        this.name = name\n        this.hp = hp\n    }\n\n    takeDamage(amount) {\n        this.hp = Math.max(0, this.hp - amount)\n        console.log(`${this.name} took ${amount}! HP: ${this.hp}`)\n    }\n\n    toString() {\n        return `${this.name} (${this.hp}hp)`\n    }\n}\n\nconst p = new Player("Hero", 100)\np.takeDamage(30)\np.takeDamage(80)\nconsole.log(p.toString())'},
+
+{t:"Inheritance",c:"OOP",desc:"<code>extends</code> + <code>super</code>. Clean class hierarchy.",
+code:'class Entity {\n    constructor(name, hp) {\n        this.name = name\n        this.hp = hp\n    }\n    info() { return `${this.name} (${this.hp}hp)` }\n}\n\nclass Player extends Entity {\n    constructor(name, hp, xp = 0) {\n        super(name, hp)\n        this.xp = xp\n    }\n    info() {\n        return `${this.name} (${this.hp}hp, ${this.xp}xp)`\n    }\n}\n\nconst p = new Player("Hero", 100, 50)\nconsole.log(p.info())\nconsole.log(p instanceof Player)\nconsole.log(p instanceof Entity)'},
+
+{t:"Modules",c:"OOP",desc:"<code>import/export</code> for code organization.",
+code:'// === weapons.js ===\n// export function create(name, dmg) {\n//     return { name, dmg }\n// }\n// export const TYPES = ["Sword", "Axe", "Bow"]\n\n// === main.js ===\n// import { create, TYPES } from "./weapons.js"\n\n// Simulated:\nconst Weapons = {\n    create(name, dmg) { return { name, dmg } },\n    TYPES: ["Sword", "Axe", "Bow"]\n}\n\nconst sword = Weapons.create("Iron Sword", 25)\nconsole.log(`${sword.name}: ${sword.dmg} dmg`)\nconsole.log(Weapons.TYPES.join(", "))'},
+
+{t:"Error Handling",c:"Advanced",desc:"<code>try/catch/finally</code> for graceful error handling.",
+code:'try {\n    console.log("Trying...")\n    throw new Error("Something broke!")\n} catch (err) {\n    console.log("Caught:", err.message)\n} finally {\n    console.log("Always runs")\n}\n\n// Custom errors\nfunction divide(a, b) {\n    if (b === 0) throw new Error("Division by zero")\n    return a / b\n}\n\ntry {\n    console.log(divide(10, 3))\n    console.log(divide(10, 0))\n} catch (e) {\n    console.log("Error:", e.message)\n}'},
+
+{t:"Map & Set",c:"Advanced",desc:"Map = any-key dictionary. Set = unique values only.",
+code:'// Map (any key type)\nconst scores = new Map()\nscores.set("Hero", 100)\nscores.set("Villain", 80)\nconsole.log(scores.get("Hero"))\nconsole.log(scores.size)\n\nfor (const [name, score] of scores) {\n    console.log(`${name}: ${score}`)\n}\n\n// Set (unique values)\nconst items = new Set([1, 2, 2, 3, 3, 3])\nconsole.log(items.size)\nitems.add(4)\nconsole.log(items.has(2))\nconsole.log([...items])'},
+
+{t:"Regex",c:"Advanced",desc:"Pattern matching with <code>/pattern/flags</code>.",
+code:'const text = "Score: 42, Lives: 3"\n\n// Test\nconsole.log(/\\d+/.test(text))\n\n// Match\nconst score = text.match(/Score: (\\d+)/)\nconsole.log(score[1])\n\n// All matches\nconst nums = [...text.matchAll(/(\\d+)/g)]\nfor (const m of nums) {\n    console.log(`Found: ${m[1]}`)\n}\n\n// Replace\nconsole.log("Hello World".replace(/[A-Z]/g, "?"))'},
+
+{t:"DOM Basics",c:"Web",desc:"Interact with HTML from JavaScript.",
+code:'// These work in the browser:\n// document.querySelector("#myId")\n// document.querySelectorAll(".myClass")\n// element.textContent = "new text"\n// element.style.color = "red"\n// element.classList.add("active")\n// element.addEventListener("click", fn)\n\nconsole.log("=== DOM Methods ===")\nconsole.log("querySelector - find one element")\nconsole.log("querySelectorAll - find all")\nconsole.log("addEventListener - handle events")\nconsole.log("createElement - make new elements")\nconsole.log("appendChild - add to page")',
+extra:'<div class="tip"><strong>💡</strong> The DOM is how JS controls web pages. querySelector + addEventListener is 90% of what you need.</div>'},
+
+{t:"Fetch API",c:"Web",desc:"Make HTTP requests. The modern way to load data.",
+code:'// Fetch pattern (runs in browser):\n// const response = await fetch(url)\n// const data = await response.json()\n\n// Common patterns:\nconsole.log("=== Fetch Patterns ===")\nconsole.log("GET:  fetch(url)")\nconsole.log("POST: fetch(url, {")\nconsole.log("  method: \'POST\',")\nconsole.log("  headers: {\'Content-Type\': \'application/json\'},")\nconsole.log("  body: JSON.stringify(data)")\nconsole.log("})")\nconsole.log("")\nconsole.log("Always use try/catch with fetch!")',
+extra:'<div class="tip"><strong>💡</strong> fetch returns a Promise. Use async/await + try/catch for clean code.</div>'}
+];
+// ═══ HELPERS ═══
+const E=id=>document.getElementById(id);
+const H=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let ci=0,done=new Set(),xp=0;
+window._ld=["A","B","C","D"];window._dd={name:"Alex",level:10,hp:100};
+const vdFns={};
+function uv(i){const fn=vdFns[i];const el=document.getElementById('vdo_'+i);if(fn&&el)el.innerHTML=fn();}
+function LO(op){switch(op){case'push':_ld.push(String.fromCharCode(65+_ld.length));break;case'pop':if(_ld.length)_ld.pop();break;case'sort':_ld.sort();break;case'rev':_ld.reverse();break;case'rst':window._ld=["A","B","C","D"];}uv(11);}
+function DO(op){switch(op){case'set':_dd[E('v_dk').value]=isNaN(E('v_dv').value)?E('v_dv').value:Number(E('v_dv').value);break;case'del':delete _dd[E('v_dk').value];break;case'rst':window._dd={name:"Alex",level:10,hp:100};}uv(14);}
+
+// ═══ RENDER ═══
+function updH(){E('pbar').style.width=(done.size/L.length*100)+'%';E('ptxt').textContent=done.size+'/'+L.length;E('xpb').textContent=xp+' XP';}
+function rSB(){let cat='',h='';L.forEach((l,i)=>{if(l.c!==cat){cat=l.c;h+=`<div class="sb-sec">${cat}</div>`;}h+=`<div class="sb-i ${i===ci?'act':''} ${done.has(i)?'done':''}" onclick="go(${i})"><div class="si-n">${done.has(i)?'✓':(i+1)}</div><span>${l.t}</span></div>`;});E('sb').innerHTML=h;}
+function go(i){
+  ci=i;rSB();const l=L[i];
+  let h=`<div class="lv"><div class="l-badge">Lesson ${String(i+1).padStart(2,'0')}</div><h1 class="l-title">${l.t}</h1><p class="l-desc">${l.desc}</p>`;
+  // Visual demo
+  if(l.vis){vdFns[i]=l.vis.fn;h+=`<div class="vd"><h3>👁 ${l.vis.title}</h3><div class="vd-ctrl">${l.vis.ctrl}</div><div class="vd-out" id="vdo_${i}"></div></div>`;}
+  // Extra content before sandbox
+  if(l.extra) h+=l.extra;
+  // Sandbox
+  h+=`<div class="sbx"><div class="sbx-h"><div class="sbx-lbl">Interactive Sandbox</div><button class="sbx-run" onclick="run(${i})">▶ Run</button></div><div class="sbx-body"><div class="sbx-code"><textarea id="sc_${i}" spellcheck="false">${H(l.code)}</textarea></div><div class="sbx-out" id="so_${i}"><span class="inf">Press Run or Ctrl+Enter</span></div></div></div>`;
+  // Nav
+  h+=`<div class="nav-row">${i>0?`<button class="nav-btn" onclick="go(${i-1})">← Previous</button>`:'<div></div>'}${i<L.length-1?`<button class="nav-btn pri" onclick="go(${i+1})">Next →</button>`:`<button class="nav-btn pri" onclick="alert('🎉 All 40 lessons complete!')">🎉 Finish!</button>`}</div></div>`;
+  E('main').innerHTML=h;E('main').scrollTop=0;
+  // Init visual demo
+  if(l.vis)setTimeout(()=>uv(i),20);
+  // Tab support in textareas
+  const ta=E('sc_'+i);if(ta){ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart,end=ta.selectionEnd;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(end);ta.selectionStart=ta.selectionEnd=s+4;}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(i);}if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind.length+ext.length;}});}
+}
+
+
+
+// ═══ JS INTERPRETER ═══
+function run(i){const code=E('sc_'+i).value;const out=E('so_'+i);try{const r=jsRun(code);out.innerHTML=r.map(l=>`<div class="${l.t==='e'?'err':'succ'}">${H(l.v)}</div>`).join('')||'<span class="inf">No output</span>';if(r.length>0&&!r.some(l=>l.t==='e')){if(!done.has(ci)){done.add(ci);xp+=25;updH();rSB();}}}catch(e){out.innerHTML=`<div class="err">Error: ${H(e.message)}</div>`;}}
+function jsRun(code){
+  const O=[];
+  const _log=(...args)=>{O.push({t:'o',v:args.map(a=>{if(a===null)return'null';if(a===undefined)return'undefined';if(typeof a==='object')try{return JSON.stringify(a)}catch(e){return String(a)}return String(a)}).join(' ')})};
+  try{
+    const fn=new Function('console','Math','JSON','Object','Array','Map','Set','Number','String','Boolean','parseInt','parseFloat','isNaN','Error','Promise',`"use strict";\n${code}`);
+    const fakeConsole={log:_log,error:(...a)=>{O.push({t:'e',v:a.join(' ')})},warn:_log,info:_log};
+    fn(fakeConsole,Math,JSON,Object,Array,Map,Set,Number,String,Boolean,parseInt,parseFloat,isNaN,Error,Promise);
+  }catch(e){O.push({t:'e',v:e.message});}
+  return O;
+}
+
+// ═══ TAB SWITCHING ═══
+function switchTab(t){
+  document.getElementById('learnView').style.display=t==='learn'?'grid':'none';
+  document.getElementById('robotView').style.display=t==='robot'?'grid':'none';
+  document.getElementById('tab-learn').classList.toggle('act',t==='learn');
+  document.getElementById('tab-robot').classList.toggle('act',t==='robot');
+  if(t==='robot'&&!window._robotInit){window._robotInit=true;initRobot();}
+}
+
+// ═══ ROBOT ENGINE ═══
+const RLEVELS=[
+  {name:"First Steps",w:6,h:6,
+   obj:"Move the robot to the 🟢 goal using <code>robot.move_right()</code> and <code>robot.move_down()</code>.",
+   hint:"# Move right 3 times, then down 3 times\nrobot.move_right()\nrobot.move_right()\nrobot.move_right()\nrobot.move_down()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[3,3]],walls:[],gems:[],
+   api:["robot.moveUp()","robot.moveDown()","robot.moveLeft()","robot.moveRight()"],
+   check:s=>s.goals===1},
+  {name:"Loops",w:7,h:5,
+   obj:"Use a <code>for</code> loop to move the robot 6 spaces right to reach the goal.",
+   hint:"# Use a loop instead of repeating!\nfor i in range(6):\n    robot.move_right()",
+   bot:[0,2],goal:[[6,2]],walls:[],gems:[],
+   api:["for (let i=0; i<n; i++):","robot.move_up/down/left/right()"],
+   check:s=>s.goals===1},
+  {name:"Gem Collector",w:7,h:7,
+   obj:"Collect all 💎 gems. Use <code>robot.grab()</code> when standing on a gem.",
+   hint:"# Collect gems in a line\nfor i in range(5):\n    robot.move_right()\n    robot.grab()",
+   bot:[0,3],goal:[],gems:[[1,3],[2,3],[3,3],[4,3],[5,3]],walls:[],
+   api:["robot.grab()","robot:hasGem()","robot:gemsLeft()"],
+   check:s=>s.gems>=5},
+  {name:"Walls",w:8,h:8,
+   obj:"Navigate around walls to reach the goal. Plan your path!",
+   hint:"# Go right, then navigate around the wall\nfor i in range(3):\n    robot.move_right()\nfor i in range(4):\n    robot.move_down()\nfor i in range(4):\n    robot.move_right()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[7,6]],walls:[[3,0],[3,1],[3,2],[3,3],[3,4],[5,3],[5,4],[5,5],[5,6],[5,7]],gems:[],
+   api:["robot.canMove(dir)","robot:getPos()","robot.moveRight()"],
+   check:s=>s.goals===1},
+  {name:"Sensing",w:8,h:6,
+   obj:"Use <code>robot.can_move()</code> to navigate a maze. Check before you move!",
+   hint:'// Wall-following algorithm\nfor (let step = 0; step < 30; step++)\n    if (robot.canMove("right"):\n        robot.moveRight()\n    } else if (robot.canMove("down"):\n        robot.moveDown()\n    elif robot.canMove("left"):\n        robot.moveLeft()\n    else) {\n        robot) {moveUp()\n}',
+   bot:[0,0],goal:[[7,5]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,2],[3,3],[3,4],[3,5],[5,0],[5,1],[5,2],[5,3],[6,3],[7,0],[7,1],[7,2],[7,3]],
+   api:['robot.canMove("up"/"down"/"left"/"right")','if/elif/else','robot:getPos() → (x,y)'],
+   check:s=>s.goals===1},
+  {name:"Functions",w:8,h:8,
+   obj:"Define a function to collect a row of gems, then call it 3 times.",
+   hint:"def collect_row():\n    for i in range(6):\n        robot.move_right()\n        robot.grab()\n    # Go back and down\n    for i in range(6):\n        robot.move_left()\n    robot.move_down()\n\ncollect_row()\ncollect_row()\ncollect_row()",
+   bot:[0,1],goal:[],gems:[[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3]],walls:[],
+   api:["def my_function():","robot.grab()","Use functions to avoid repeating code"],
+   check:s=>s.gems>=18},
+  {name:"While Loop",w:8,h:8,
+   obj:"Use <code>while</code> and <code>robot.can_move()</code> to walk until you hit a wall, then turn.",
+   hint:'// Walk right until wall, then down, repeat\nwhile (robot.canMove("right"):\n    robot.moveRight()\nwhile robot.canMove("down"):\n    robot)moveDown()',
+   bot:[0,0],goal:[[7,7]],walls:[[4,0],[4,1],[4,2],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4]],gems:[],
+   api:['while condition:','robot.canMove("dir")','Combine while + sensing'],
+   check:s=>s.goals===1},
+  {name:"Zigzag",w:10,h:8,
+   obj:"Collect ALL gems in a zigzag pattern. Use variables to track direction.",
+   hint:'going_right = true\nfor (let row = 0; row < 6; row++)\n    for (let col = 0; col < 8; col++)\n        robot.grab()\n        if (going_right:\n            if robot.canMove("right"):\n                robot.moveRight()\n        } else {\n            if robot.canMove("left"):\n                robot.moveLeft()\n    robot) {moveDown()\n    going_right = not going_right\n    end\n}',
+   bot:[0,0],goal:[],gems:(()=>{const g=[];for(let y=0;y<6;y++)for(let x=0;x<9;x++)g.push([x,y]);return g;})(),walls:[],
+   api:["Variables: going_right = True","not (flip boolean)","Nested for loops"],
+   check:s=>s.gems>=40},
+  {name:"Pathfinder",w:10,h:10,
+   obj:"Navigate a complex maze to reach the goal. Use sensing + while loops.",
+   hint:'// Right-hand wall following\nfor (let step = 0; step < 80; step++)\n    if (robot.atGoal():\n        break\n    if robot.canMove("right"):\n        robot.moveRight()\n    } else if (robot.canMove("down"):\n        robot.moveDown()\n    elif robot.canMove("up"):\n        robot.moveUp()\n    elif robot.canMove("left")) {\n        robot) {moveLeft()\n}',
+   bot:[0,0],goal:[[9,9]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,1],[3,2],[3,3],[3,4],[5,0],[5,1],[5,2],[5,3],[5,5],[5,6],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7],[2,6],[2,7],[2,8],[4,7],[4,8],[4,9],[8,8],[8,9],[6,8],[0,4],[0,5],[9,0],[9,1],[9,2],[9,3],[9,4]],
+   api:['robot.atGoal()','break','Complex navigation'],
+   check:s=>s.goals===1},
+  {name:"Boss Level",w:12,h:10,
+   obj:"Collect all 💎 gems AND reach the 🟢 goal. Use everything you've learned!",
+   hint:'// Plan your route!\n// Hint: collect gems first, then navigate to goal\nfor (let i = 0; i < 5; i++)\n    robot.moveRight()\n    robot.grab()\n\nfor (let i = 0; i < 4; i++)\n    robot.moveDown()\n    robot.grab()\n\nfor (let i = 0; i < 6; i++)\n    robot.moveRight()\n\nwhile (not robot.atGoal():\n    if (robot.canMove("down"):\n        robot.moveDown()\n    } else if (robot) {canMove("right")) {\n        robot)moveRight()\n}\n}\n}',
+   bot:[0,0],goal:[[11,9]],
+   gems:[[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[5,4],[8,5],[8,6],[8,7],[8,8],[10,2],[10,3],[10,4]],
+   walls:[[6,0],[6,1],[6,2],[6,3],[6,4],[3,4],[3,5],[3,6],[3,7],[7,6],[7,7],[7,8],[9,0],[9,1],[9,2],[9,5],[9,6],[9,7],[9,8],[0,8],[1,8],[2,8],[5,8],[5,9]],
+   api:['Everything!','Functions, loops, sensing','Plan before coding'],
+   check:s=>s.goals===1&&s.gems>=10}
+];
+
+let rLevel=0,rState=null,rRunning=false,rBeaten=new Set();
+
+function initRobot(){
+  renderRobotLevels();
+  loadRobotLevel(0);
+  // Tab support
+  const ta=E('rCode');
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();robotRun();}
+    if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind2=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind2+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind2.length+ext.length;}
+  });
+}
+
+function renderRobotLevels(){
+  E('rLevelBtns').innerHTML=RLEVELS.map((_,i)=>
+    `<button class="robot-lvl-btn ${i===rLevel?'cur':''} ${rBeaten.has(i)?'beat':''}" onclick="loadRobotLevel(${i})">${i+1}</button>`
+  ).join('');
+}
+
+function loadRobotLevel(i){
+  rLevel=i;
+  const lv=RLEVELS[i];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  E('rLevelBadge').textContent=`Level ${i+1}: ${lv.name}`;
+  E('rObjective').innerHTML=lv.obj;
+  E('rCode').value=lv.hint;
+  E('rConsole').innerHTML='<span class="rc-info">Write code and press Run. Ctrl+Enter to execute.</span>';
+  E('rApiRef').innerHTML='<strong style="color:var(--g)">API:</strong> '+lv.api.map(a=>`<code>${a}</code>`).join(' &nbsp; ');
+  renderRobotLevels();
+  renderGrid();
+}
+
+function renderGrid(){
+  const lv=RLEVELS[rLevel];
+  const g=E('robotGrid');
+  g.style.gridTemplateColumns=`repeat(${lv.w},48px)`;
+  let html='';
+  for(let y=0;y<lv.h;y++){
+    for(let x=0;x<lv.w;x++){
+      const isWall=lv.walls.some(w=>w[0]===x&&w[1]===y);
+      const isGem=lv.gems.some(gm=>gm[0]===x&&gm[1]===y)&&!rState.collected.has(`${x},${y}`);
+      const isGoal=lv.goal.some(gl=>gl[0]===x&&gl[1]===y);
+      let cls='robot-cell';
+      if(isWall)cls+=' wall';
+      else if(isGoal)cls+=' goal';
+      let content='';
+      if(isWall)content='🧱';
+      else if(isGem)content='💎';
+      else if(isGoal)content='🟢';
+      html+=`<div class="${cls}" id="rc_${x}_${y}">${content}</div>`;
+    }
+  }
+  g.innerHTML=html;
+  updateBotPos();
+}
+
+function updateBotPos(){
+  const bot=E('robotBot');
+  const cell=document.getElementById(`rc_${rState.x}_${rState.y}`);
+  if(cell){
+    const gw=E('robotGrid');
+    const gr=gw.getBoundingClientRect();
+    const cr=cell.getBoundingClientRect();
+    bot.style.left=(cr.left-gr.left+cr.width/2-16)+'px';
+    bot.style.top=(cr.top-gr.top+cr.height/2-16)+'px';
+  }
+}
+
+function rLog(msg,cls='rc-ok'){
+  const c=E('rConsole');
+  c.innerHTML+=`<div class="${cls}">${msg}</div>`;
+  c.scrollTop=c.scrollHeight;
+}
+
+async function robotRun(){
+  if(rRunning)return;
+  rRunning=true;
+  E('rRunBtn').disabled=true;
+  // Reset state but keep level
+  const lv=RLEVELS[rLevel];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  renderGrid();
+  E('rConsole').innerHTML='';
+  rLog('Running...','rc-info');
+
+  const code=E('rCode').value;
+  const speed=parseInt(E('rSpeed').value);
+  const actions=[];
+
+  // Parse code using existing interpreter, but capture robot commands
+  try{
+    robotParseLua(code,actions);
+  }catch(e){
+    rLog(`Error: ${e.message}`,'rc-err');
+    rRunning=false;E('rRunBtn').disabled=false;return;
+  }
+
+  // Execute actions with animation
+  for(const act of actions){
+    if(rState.dead)break;
+    await new Promise(r=>setTimeout(r,speed));
+    executeRobotAction(act);
+    updateBotPos();
+    renderGrid();
+  }
+
+  // Check win
+  const lv2=RLEVELS[rLevel];
+  if(lv2.check(rState)){
+    rLog(`✅ Level ${rLevel+1} complete! (+50 XP)`,'rc-ok');
+    if(!rBeaten.has(rLevel)){rBeaten.add(rLevel);xp+=50;updH();}
+    renderRobotLevels();
+  }else if(!rState.dead){
+    rLog(`❌ Objective not met. Gems: ${rState.gems}, Goals reached: ${rState.goals}`,'rc-err');
+  }
+  rLog(`Steps: ${rState.steps}`,'rc-info');
+  rRunning=false;E('rRunBtn').disabled=false;
+}
+
+function robotReset(){
+  if(rRunning)return;
+  loadRobotLevel(rLevel);
+}
+
+function executeRobotAction(act){
+  const lv=RLEVELS[rLevel];
+  const isWall=(x,y)=>x<0||y<0||x>=lv.w||y>=lv.h||lv.walls.some(w=>w[0]===x&&w[1]===y);
+
+  switch(act.type){
+    case'move':{
+      let nx=rState.x,ny=rState.y;
+      if(act.dir==='up')ny--;if(act.dir==='down')ny++;if(act.dir==='left')nx--;if(act.dir==='right')nx++;
+      if(isWall(nx,ny)){rLog(`💥 Can't move ${act.dir} — wall/edge!`,'rc-err');rState.dead=true;return;}
+      rState.x=nx;rState.y=ny;rState.steps++;
+      // Check goal
+      if(lv.goal.some(g=>g[0]===nx&&g[1]===ny))rState.goals=1;
+      // Mark visited
+      const cell=document.getElementById(`rc_${nx}_${ny}`);
+      if(cell&&!cell.classList.contains('goal'))cell.classList.add('visited');
+      break;
+    }
+    case'grab':{
+      const key=`${rState.x},${rState.y}`;
+      if(lv.gems.some(g=>g[0]===rState.x&&g[1]===rState.y)&&!rState.collected.has(key)){
+        rState.collected.add(key);rState.gems++;
+        rLog(`💎 Grabbed gem! (${rState.gems} total)`);
+      }else{
+        rLog('Nothing to grab here.','rc-info');
+      }
+      break;
+    }
+    case'print':rLog(act.msg);break;
+  }
+}
+
+// Parse Python code into robot actions
+
+
+
+
+function robotParseLua(code,actions){
+  const lv=RLEVELS[rLevel];let sx=lv.bot[0],sy=lv.bot[1],sg=0,scoll=new Set();
+  const isW=(x,y)=>x<0||y<0||x>=lv.w||y>=lv.h||lv.walls.some(w=>w[0]===x&&w[1]===y);
+  const robot={
+    moveUp(){actions.push({type:'move',dir:'up'});sy--;},
+    moveDown(){actions.push({type:'move',dir:'down'});sy++;},
+    moveLeft(){actions.push({type:'move',dir:'left'});sx--;},
+    moveRight(){actions.push({type:'move',dir:'right'});sx++;},
+    grab(){const k=`${sx},${sy}`;if(lv.gems.some(g=>g[0]===sx&&g[1]===sy)&&!scoll.has(k)){scoll.add(k);sg++;}actions.push({type:'grab'});},
+    canMove(dir){let nx=sx,ny=sy;if(dir==='up')ny--;if(dir==='down')ny++;if(dir==='left')nx--;if(dir==='right')nx++;return!isW(nx,ny);},
+    hasGem(){return lv.gems.some(g=>g[0]===sx&&g[1]===sy)&&!scoll.has(`${sx},${sy}`);},
+    gemsLeft(){return lv.gems.length-scoll.size;},
+    atGoal(){return lv.goal.some(g=>g[0]===sx&&g[1]===sy);},
+    getPos(){return[sx,sy];}
+  };
+  try{
+    const fn=new Function('robot',`"use strict";\n${code}`);
+    fn(robot);
+  }catch(e){throw e;}
+  if(actions.length>500)throw new Error('Too many actions (infinite loop?)');
+}
+
+// ═══ INIT ═══
+rSB();go(0);
+</script>
+</body>
+</html>
